@@ -12,7 +12,7 @@ A tiny fluffy Himalayan cat called **Mochi** who lives on your website and follo
 - Respects `prefers-reduced-motion`, pauses in hidden tabs, handles resize
 - ESM, UMD (script tag) and TypeScript types
 
-> **Live demo:** _add your link here after you deploy the demo (see "Demo page" below)_
+> **Live demo:** https://neetikapaliwal98.github.io/mochi-cursor/
 
 ## Install
 
