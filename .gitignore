@@ -1,0 +1,9 @@
+node_modules
+dist
+demo-dist
+*.tgz
+.DS_Store
+
+desktop/node_modules
+desktop/dist
+desktop/renderer.js

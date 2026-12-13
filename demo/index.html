@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mochi-cursor · a tiny fluffy cat for your website</title>
+  <meta name="description" content="npm install mochi-cursor. A fluffy cat that sleeps, runs to your click, gives hearts and sits on your keyboard." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="room" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="window"><div class="moon"></div><i></i><i></i></div>
+    <div class="lamp"></div>
+    <div class="shelf"><b></b><b></b><b></b></div>
+    <div class="floor"><div class="rug"></div></div>
+  </div>
+
+  <main class="stage">
+    <p class="kicker">npm install ___ · episode 3</p>
+    <h1><span class="prompt">$</span> npm install <span class="pkg">mochi-cursor</span><span class="caret"></span></h1>
+    <p class="sub">a tiny fluffy cat that lives on your website 🐾</p>
+
+    <div class="editor">
+      <div class="bar"><span></span><span></span><span></span><em>app.js</em></div>
+      <textarea id="code" spellcheck="false" autocomplete="off" rows="4">import { mochi } from "mochi-cursor";
+
+mochi(); // that's it 🐱</textarea>
+    </div>
+    <p class="tip">↑ click in and type, Mochi will sit on your code</p>
+  </main>
+
+  <aside class="panel" id="panel">
+    <label><input type="checkbox" id="sit" checked /> sit on typing</label>
+    <label>size <input type="range" id="size" min="2" max="8" step="1" value="4" /></label>
+    <label>hoodie <input type="color" id="hoodie" value="#c9b6ff" /></label>
+    <span class="keys"><kbd>F</kbd> film mode · 16:9 fullscreen</span>
+  </aside>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

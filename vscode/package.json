@@ -1,0 +1,110 @@
+{
+  "name": "mochi-vscode",
+  "displayName": "Mochi the Cat",
+  "description": "A tiny fluffy cat called Mochi who lives in your VS Code panel. She naps when you leave her alone, runs to wherever you click, gives hearts when you click her, and sits on your code with her laptop while you type.",
+  "version": "0.3.0",
+  "publisher": "neetikapaliwal98",
+  "license": "MIT",
+  "author": "neetikapaliwal98",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neetikapaliwal98/mochi-cursor.git"
+  },
+  "homepage": "https://github.com/neetikapaliwal98/mochi-cursor#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "cat",
+    "pet",
+    "mochi",
+    "companion",
+    "cute",
+    "fun",
+    "kawaii"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "mochi",
+          "title": "Mochi",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "mochi": [
+        {
+          "type": "webview",
+          "id": "mochi.view",
+          "name": "Mochi the Cat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mochi.show",
+        "title": "Mochi: Show Mochi"
+      },
+      {
+        "command": "mochi.toggleSitOnTyping",
+        "title": "Mochi: Toggle sitting on your code while you type"
+      }
+    ],
+    "configuration": {
+      "title": "Mochi",
+      "properties": {
+        "mochi.size": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Size multiplier. Mochi is about 38 x size pixels tall."
+        },
+        "mochi.speed": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.2,
+          "maximum": 3,
+          "description": "Walking speed multiplier."
+        },
+        "mochi.sleepAfter": {
+          "type": "number",
+          "default": 6000,
+          "description": "Milliseconds without activity before Mochi falls asleep."
+        },
+        "mochi.sitOnTyping": {
+          "type": "boolean",
+          "default": true,
+          "description": "When you type in the editor, Mochi walks over and sits on your code."
+        },
+        "mochi.hoodieColor": {
+          "type": "string",
+          "default": "#c9b6ff",
+          "description": "Colour of her little hoodie (hex)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:ext": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.js --minify",
+    "build:web": "esbuild webview/main.ts --bundle --format=iife --target=es2019 --outfile=media/webview.js --minify",
+    "build": "npm run build:ext && npm run build:web",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run typecheck && npm run build && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

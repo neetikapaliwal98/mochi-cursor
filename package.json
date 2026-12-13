@@ -1,0 +1,75 @@
+{
+  "name": "mochi-cursor",
+  "version": "0.1.0",
+  "description": "A tiny fluffy cat called Mochi that lives on your website. Sleeps when you leave her alone, runs to wherever you click, gives hearts when you click her, and sits on your code while you type. Zero dependencies, one self-contained file.",
+  "main": "./dist/mochi-cursor.umd.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/mochi-cursor.umd.js",
+  "jsdelivr": "./dist/mochi-cursor.umd.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/mochi-cursor.umd.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:types": "tsc -p tsconfig.build.json",
+    "size": "node scripts/size.mjs",
+    "build": "npm run clean && npm run build:lib && npm run build:types && npm run size",
+    "build:demo": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "cat",
+    "cursor",
+    "cursor-follower",
+    "mouse-follower",
+    "pet",
+    "desktop-pet",
+    "digital-pet",
+    "companion",
+    "mochi",
+    "cute",
+    "animation",
+    "sprite",
+    "sakura-rain",
+    "snowdust",
+    "kawaii",
+    "ghibli",
+    "emotions"
+  ],
+  "author": "neetikapaliwal98",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neetikapaliwal98/mochi-cursor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/neetikapaliwal98/mochi-cursor/issues"
+  },
+  "homepage": "https://github.com/neetikapaliwal98/mochi-cursor#readme",
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}
